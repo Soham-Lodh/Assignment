@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: apex_close
+      POSTGRES_USER: apex
+      POSTGRES_PASSWORD: apex
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U apex -d apex_close"], interval: 5s, timeout: 5s, retries: 10}
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["redis_data:/data"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10}
+  migrate:
+    build: .
+    command: ["python", "-m", "app.db.init_db"]
+    env_file: [.env]
+    depends_on: {postgres: {condition: service_healthy}, redis: {condition: service_healthy}}
+  api:
+    build: .
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file: [.env]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+  worker:
+    build: .
+    command: ["celery", "-A", "app.tasks.celery_app", "worker", "--loglevel=INFO", "--concurrency=2"]
+    env_file: [.env]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+  beat:
+    build: .
+    command: ["celery", "-A", "app.tasks.celery_app", "beat", "--loglevel=INFO"]
+    env_file: [.env]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+volumes:
+  postgres_data:
+  redis_data:

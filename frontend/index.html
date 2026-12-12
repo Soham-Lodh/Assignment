@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apex Close Control Room</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <main>
+    <header><div><p class="eyebrow">APEX CAPITAL PARTNERS</p><h1>Month-end close control room</h1><p class="muted">Autonomous diagnostics · deterministic accounting facts · Gemini decisions when configured</p></div><div id="runStatus" class="pill">Connecting…</div></header>
+    <section class="summary"><div><span>Period</span><strong id="period">—</strong></div><div><span>Scenario</span><strong id="scenario">—</strong></div><div><span>Agents</span><strong id="agentCount">—</strong></div><div><span>Findings</span><strong id="findingCount">—</strong></div><div><span>Email mode</span><strong id="emailMode">Capture</strong></div></section>
+    <section class="grid two"><article><div class="section-head"><h2>Agent activity</h2><span class="muted">updates every 2.5s</span></div><div id="agents" class="agent-list"></div></article><article><div class="section-head"><h2>Portfolio status</h2><span class="muted">8 companies</span></div><div id="companies" class="company-list"></div></article></section>
+    <section class="grid two"><article><div class="section-head"><h2>Selected company</h2><select id="companySelect"></select></div><div id="financials" class="table-wrap"></div></article><article><div class="section-head"><h2>Findings</h2><span id="findingFilter" class="muted"></span></div><div id="findings" class="finding-list"></div></article></section>
+    <section class="grid two"><article><div class="section-head"><h2>Live event log</h2><span class="muted">durable PostgreSQL cursor</span></div><div id="events" class="event-log"></div></article><article><div class="section-head"><h2>Notification capture</h2></div><div id="notifications" class="notification-list"></div></article></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

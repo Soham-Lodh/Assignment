@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apex-close"
+version = "0.1.0"
+description = "Autonomous multi-company month-end close orchestration platform"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.34.0",
+  "pydantic==2.10.5",
+  "pydantic-settings==2.7.1",
+  "sqlalchemy==2.0.37",
+  "psycopg[binary]==3.2.3",
+  "alembic==1.14.1",
+  "redis==5.2.1",
+  "celery==5.4.0",
+  "jinja2==3.1.5",
+  "httpx==0.28.1",
+  "openpyxl==3.1.5",
+  "reportlab==4.2.5",
+  "agno==1.1.4",
+  "google-genai==1.2.0",
+  "python-multipart==0.0.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "pytest-asyncio==0.25.3", "ruff==0.9.6", "mypy==1.15.0"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["scripts/original"]
+
+[tool.ruff.lint]
+ignore = ["B008", "BLE001", "DTZ003", "FURB157"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
